@@ -1,0 +1,75 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace VuelosBaratos
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // Crear lista de vuelos
+            List<Vuelo> vuelos = new List<Vuelo>()
+            {
+                new Vuelo("Quito", "Guayaquil", "Avianca", new DateTime(2025, 10, 10), 120),
+                new Vuelo("Quito", "Guayaquil", "Latam", new DateTime(2025, 10, 10), 100),
+                new Vuelo("Quito", "Cuenca", "TAME", new DateTime(2025, 10, 11), 80),
+                new Vuelo("Guayaquil", "Quito", "Latam", new DateTime(2025, 10, 12), 95),
+                new Vuelo("Guayaquil", "Cuenca", "Avianca", new DateTime(2025, 10, 12), 110)
+            };
+
+            // Solicitar datos de búsqueda
+            Console.WriteLine("Ingrese ciudad de origen:");
+            string origen = Console.ReadLine();
+            Console.WriteLine("Ingrese ciudad de destino:");
+            string destino = Console.ReadLine();
+
+            // Buscar vuelos que coincidan
+            var vuelosFiltrados = vuelos
+                .Where(v => v.Origen.Equals(origen, StringComparison.OrdinalIgnoreCase) 
+                         && v.Destino.Equals(destino, StringComparison.OrdinalIgnoreCase))
+                .OrderBy(v => v.Precio)
+                .ToList();
+
+            // Mostrar resultados
+            Console.WriteLine("\nVuelos disponibles más baratos:");
+            if (vuelosFiltrados.Count > 0)
+            {
+                foreach (var vuelo in vuelosFiltrados)
+                {
+                    Console.WriteLine($"Aerolínea: {vuelo.Aerolinea} | Fecha: {vuelo.Fecha.ToShortDateString()} | Precio: ${vuelo.Precio}");
+                }
+            }
+            else
+            {
+                Console.WriteLine("No se encontraron vuelos disponibles para esa ruta.");
+            }
+
+            // Medir tiempo de ejecución simple
+            var startTime = DateTime.Now;
+            var prueba = vuelosFiltrados.Count(); // Operación simple para medir tiempo
+            var endTime = DateTime.Now;
+            Console.WriteLine($"\nTiempo de ejecución aproximado: {(endTime - startTime).TotalMilliseconds} ms");
+
+            Console.ReadLine();
+        }
+    }
+
+    class Vuelo
+    {
+        public string Origen { get; set; }
+        public string Destino { get; set; }
+        public string Aerolinea { get; set; }
+        public DateTime Fecha { get; set; }
+        public decimal Precio { get; set; }
+
+        public Vuelo(string origen, string destino, string aerolinea, DateTime fecha, decimal precio)
+        {
+            Origen = origen;
+            Destino = destino;
+            Aerolinea = aerolinea;
+            Fecha = fecha;
+            Precio = precio;
+        }
+    }
+}
